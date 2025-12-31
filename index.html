@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farah WhatsApp</title>
+
+<style>
+body{margin:0;font-family:Arial;background:#ece5dd}
+.hidden{display:none}
+
+header{
+background:#075e54;color:white;
+padding:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+#chat{height:70vh;overflow:auto;padding:10px}
+.msg{
+background:#dcf8c6;
+padding:8px 12px;
+border-radius:10px;
+margin:5px 0;
+width:fit-content;
+}
+
+.footer{
+display:flex;padding:10px;background:white
+}
+input{
+flex:1;padding:10px;border-radius:20px;border:1px solid #ccc
+}
+button{
+background:#075e54;color:white;border:none;
+border-radius:50%;padding:12px;margin-left:10px
+}
+
+.menu{
+position:absolute;right:10px;top:60px;
+background:white;border-radius:5px;
+box-shadow:0 0 5px #000;
+}
+.menu div{padding:10px;cursor:pointer}
+.menu div:hover{background:#eee}
+
+.center{
+height:100vh;display:flex;
+justify-content:center;align-items:center
+}
+.box{
+background:white;padding:20px;
+border-radius:10px;width:90%;max-width:300px
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="login" class="center">
+<div class="box">
+<h3>Is Diiwaan Geli</h3>
+<input id="name" placeholder="Magaca"><br><br>
+<input id="pass" placeholder="Koodka"><br><br>
+<button onclick="login()">Gal</button>
+</div>
+</div>
+
+<!-- CHAT -->
+<div id="app" class="hidden">
+<header>
+<span id="user"></span>
+<span onclick="toggleMenu()">⋮</span>
+</header>
+
+<div id="menu" class="menu hidden">
+<div onclick="admin()">Admin</div>
+<div onclick="logout()">Logout</div>
+</div>
+
+<div id="chat"></div>
+
+<div class="footer">
+<input id="msg" placeholder="Qor fariin...">
+<button onclick="send()">➤</button>
+</div>
+</div>
+
+<script>
+let adminMode=false;
+
+function login(){
+let n=name.value;
+let p=pass.value;
+if(n==""||p=="") return alert("Buuxi dhammaan");
+localStorage.setItem("user",n);
+loginDiv.style.display="none";
+app.classList.remove("hidden");
+user.innerText=n;
+}
+
+function send(){
+let m=msg.value;
+if(m=="")return;
+let d=document.createElement("div");
+d.className="msg";
+d.innerText=(adminMode?"[ADMIN] ":"")+m;
+chat.appendChild(d);
+msg.value="";
+}
+
+function toggleMenu(){
+menu.classList.toggle("hidden");
+}
+
+function admin(){
+let n=prompt("Magaca admin");
+let p=prompt("Koodka admin");
+if(n=="Farah" && p=="farah87654321"){
+adminMode=true;
+alert("Admin waad noqotay");
+}else{
+alert("Khalad");
+}
+menu.classList.add("hidden");
+}
+
+function logout(){
+location.reload();
+}
+</script>
+
+</body>
+  </html>
